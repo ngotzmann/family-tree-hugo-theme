@@ -1,0 +1,7 @@
+{{- $out := "" -}}
+{{- with . -}}
+  {{- $s := or .iso .from .to "" -}}
+  {{- if $s }}{{ $out = substr $s 0 4 }}{{ else }}{{ $out = "?" }}{{ end -}}
+  {{- if eq .kind "about" }}{{ $out = printf "~%s" $out }}{{ else if eq .kind "before" }}{{ $out = printf "<%s" $out }}{{ else if eq .kind "after" }}{{ $out = printf ">%s" $out }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

@@ -1,0 +1,43 @@
+{
+  "id": "emma-doe",
+  "name": {
+    "given": [
+      "Emma"
+    ],
+    "surname": "Doe"
+  },
+  "sex": "f",
+  "events": [
+    {
+      "type": "birth",
+      "date": {
+        "kind": "exact",
+        "iso": "1923-10-01"
+      },
+      "place": "oldtown",
+      "evidence": [
+        {
+          "tier": "primary",
+          "source": "S1",
+          "quote": "a girl, who received the first name Emma"
+        }
+      ]
+    }
+  ],
+  "rels": {
+    "parents": [
+      {
+        "id": "frank-doe"
+      },
+      {
+        "id": "katherine-smith"
+      }
+    ]
+  },
+  "open": [
+    {
+      "question": "Did she leave in 1946 with her brother?",
+      "nextDocument": "Expellee card index D, card Doe, Emma"
+    }
+  ]
+}

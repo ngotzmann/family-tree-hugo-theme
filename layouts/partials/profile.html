@@ -1,0 +1,87 @@
+{{- $p := . -}}
+{{- $id := .id -}}
+{{- $oid := partial "oid.html" $id -}}
+{{- $visible := partial "visible.html" $p -}}
+{{- $people := hugo.Data.persons -}}
+{{- $vocab := hugo.Data.vocab.terms | default dict -}}
+{{- $rels := .rels | default dict -}}
+<article class="profile" id="p/{{ $oid }}"{{ with .line }} data-line="{{ . }}"{{ end }}>
+  <p class="back"><a href="#">← {{ i18n "backToTree" }}</a> · <a href="#f={{ $oid }}">{{ i18n "showInTree" }}</a></p>
+  <header><h2>{{ partial "name.html" $p }}</h2>
+    {{- $sub := slice -}}{{ with partial "lifespan.html" $p }}{{ $sub = $sub | append . }}{{ end }}{{ with .ahnentafel }}{{ $sub = $sub | append (printf "%s %d" (i18n "ahnentafel") (int .)) }}{{ end -}}
+    {{ with $sub }}<p>{{ delimit . " · " }}</p>{{ end }}</header>
+  {{- if not $visible }}
+  <p class="living">{{ i18n "livingHidden" }}</p>
+  {{- else }}
+  <dl class="facts">
+    {{- with .name }}{{ if reflect.IsMap . }}{{ with .variants }}
+    <div><dt>{{ i18n "names" }}</dt><dd>{{ range $i, $v := . }}{{ if $i }}; {{ end }}{{ $v.form }}{{ with $v.context }} ({{ . }}){{ end }}{{ partial "evidence.html" $v.evidence }}{{ end }}</dd></div>
+    {{- end }}{{ end }}{{ end }}
+    {{- $evs := slice -}}
+    {{- range .events }}{{ $k := "9999" }}{{ with .date }}{{ $k = or .iso .from .to "9999" }}{{ end }}{{ $evs = $evs | append (dict "k" $k "e" .) }}{{ end -}}
+    {{- range sort $evs "k" }}{{ $e := .e }}
+    <div><dt>{{ if eq $e.type "other" }}{{ $e.label }}{{ else }}{{ i18n (printf "event_%s" $e.type) }}{{ end }}</dt><dd>
+      {{- $bits := slice -}}
+      {{- with $e.date }}{{ $bits = $bits | append (partial "date.html" .) }}{{ end -}}
+      {{- with $e.fromPlace }}{{ $bits = $bits | append (printf "%s %s" (i18n "from") (partial "place.html" .)) }}{{ end -}}
+      {{- with $e.place }}{{ $bits = $bits | append (partial "place.html" .) }}{{ end -}}
+      {{ delimit $bits ", " }}
+      {{- with $e.partner }} · {{ i18n "partner" }} {{ partial "personref.html" . }}{{ end -}}
+      {{- with $e.detail }}{{ with .actNumber }} · {{ i18n "act" }} {{ . }}{{ end }}{{ with .registry }}, {{ . }}{{ end }}{{ end -}}
+      {{ partial "evidence.html" $e.evidence }}{{ partial "quotes.html" $e.evidence }}
+      {{- with $e.disputed }}
+      <div class="disputed"><strong>{{ i18n "disputedBy" }}:</strong> {{ .reason }}{{ partial "evidence.html" .evidence }}
+        {{- range .competing }}<br>{{ i18n "competing" }}: {{ $cb := slice }}{{ with .label }}{{ $cb = $cb | append . }}{{ end }}{{ with .date }}{{ $cb = $cb | append (partial "date.html" .) }}{{ end }}{{ with .place }}{{ $cb = $cb | append (partial "place.html" .) }}{{ end }}{{ delimit $cb ", " }}{{ partial "evidence.html" .evidence }}{{ end }}
+      </div>
+      {{- end }}
+    </dd></div>
+    {{- end }}
+    {{- range .attributes }}{{ $a := . }}
+    {{- $v := index $vocab ($a.term | default "_") }}
+    <div><dt>{{ i18n (printf "attr_%s" $a.type) }}</dt><dd>
+      {{- if $v }}<span title="{{ $v.short }}">{{ $v.display }}</span>{{ with $a.raw }}{{ if ne (lower .) (lower $v.display) }} (“{{ . }}”){{ end }}{{ end -}}
+      {{- else }}{{ $a.raw | default $a.value }}{{ end -}}
+      {{- with $a.date }}, {{ partial "date.html" . }}{{ end -}}
+      {{ partial "evidence.html" $a.evidence }}{{ partial "quotes.html" $a.evidence }}
+    </dd></div>
+    {{- end }}
+  </dl>
+
+  {{- $parents := $rels.parents | default slice -}}
+  {{- $spouses := slice -}}
+  {{- range $rels.spouses }}{{ $spouses = $spouses | append .id }}{{ end -}}
+  {{- $children := slice -}}{{- $siblings := slice -}}
+  {{- $myParents := slice -}}{{ range $parents }}{{ $myParents = $myParents | append .id }}{{ end -}}
+  {{- range $oid2, $c := $people -}}
+    {{- with $c.rels -}}
+      {{- range .spouses }}{{ if and (eq .id $id) (not (in $spouses $c.id)) }}{{ $spouses = $spouses | append $c.id }}{{ end }}{{ end -}}
+      {{- $isChild := false }}{{ $isSibling := false -}}
+      {{- range .parents }}{{ if eq .id $id }}{{ $isChild = true }}{{ end }}{{ if and (in $myParents .id) (ne $c.id $id) }}{{ $isSibling = true }}{{ end }}{{ end -}}
+      {{- if $isChild }}{{ $children = $children | append $c.id }}{{ end -}}
+      {{- if $isSibling }}{{ $siblings = $siblings | append $c.id }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if or $parents $spouses $children $siblings }}
+  <section class="box"><h3>{{ i18n "family" }}</h3><dl class="facts">
+    {{- with $parents }}
+    <div><dt>{{ i18n "parents" }}</dt><dd>{{ range $i, $e := . }}{{ if $i }}<br>{{ end }}{{ partial "personref.html" $e.id }}
+      {{- if and $e.certainty (ne $e.certainty "proven") }} <span class="edge">· {{ i18n (printf "certainty_%s" $e.certainty) }}</span>
+      <br><span class="edge">{{ i18n "basis" }}: {{ $e.basis }}</span><br><span class="edge">{{ i18n "proofNeeded" }}: {{ $e.proofNeeded }}</span>{{ end }}{{ partial "evidence.html" $e.evidence }}{{ end }}</dd></div>
+    {{- end }}
+    {{- with $spouses }}<div><dt>{{ i18n "spouses" }}</dt><dd>{{ range $i, $s := . }}{{ if $i }}, {{ end }}{{ partial "personref.html" $s }}{{ end }}</dd></div>{{ end }}
+    {{- with $children }}<div><dt>{{ i18n "children" }}</dt><dd>{{ range $i, $s := . }}{{ if $i }}, {{ end }}{{ partial "personref.html" $s }}{{ with partial "card.html" (index $people $s) }} <span class="edge">{{ . }}</span>{{ end }}{{ end }}</dd></div>{{ end }}
+    {{- with $siblings }}<div><dt>{{ i18n "siblingsLabel" }}</dt><dd>{{ range $i, $s := . }}{{ if $i }}, {{ end }}{{ partial "personref.html" $s }}{{ end }}</dd></div>{{ end }}
+  </dl></section>
+  {{- end }}
+
+  {{- range .summary }}
+  <section class="box"><h3>{{ .title }}</h3>{{ .markdown | markdownify }} {{ partial "evidence.html" .evidence }}</section>
+  {{- end }}
+
+  {{- with .open }}
+  <section class="box"><h3>{{ i18n "open" }}</h3><dl class="open">
+    {{- range . }}<dt>{{ .question }}</dt><dd>{{ i18n "nextDocument" }}: {{ .nextDocument }}</dd>{{ end }}
+  </dl></section>
+  {{- end }}
+  {{- end }}
+</article>

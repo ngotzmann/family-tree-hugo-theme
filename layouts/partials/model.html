@@ -1,0 +1,18 @@
+{{- /* Only what the drawing needs. Profiles are already HTML. Hidden people carry no details. */ -}}
+{{- $out := slice -}}
+{{- range $id, $p := . -}}
+  {{- $visible := partial "visible.html" $p -}}
+  {{- $rels := $p.rels | default dict -}}
+  {{- $parents := slice }}{{ range $rels.parents }}{{ $parents = $parents | append (dict "id" (partial "oid.html" .id) "certainty" (.certainty | default "proven")) }}{{ end -}}
+  {{- $spouses := slice }}{{ range $rels.spouses }}{{ $spouses = $spouses | append (dict "id" (partial "oid.html" .id)) }}{{ end -}}
+  {{- $born := "" -}}
+  {{- if $visible }}{{ with where ($p.events | default slice) "type" "in" (slice "birth" "baptism") }}{{ with index . 0 }}{{ with .date }}{{ $born = or .iso .from .to "" }}{{ end }}{{ end }}{{ end }}{{ end -}}
+  {{- $out = $out | append (dict "id" (partial "oid.html" $id) "name" (partial "name.html" $p) "surname" (partial "surname.html" $p)
+        "sex" ($p.sex | default "u") "line" (cond $visible ($p.line | default "") "") "unknown" ($p.placeholder | default false)
+        "card" (partial "card.html" $p) "born" $born "rels" (dict "parents" $parents "spouses" $spouses)) -}}
+{{- end -}}
+{{- $t := dict -}}
+{{- range slice "allLines" "exportFailed" "exportReduced" "ancestors" "descendants" "siblings" "otherLines" "notShown" "parentsUnknown" "parentUnknown" "uncertain" "disputed" "openProfile" "hint" "boardHint" "withoutSiblings" "byMarriage" "unconnected" "doubtBanner" -}}
+  {{- $t = merge $t (dict . (i18n .)) -}}
+{{- end -}}
+{{- return (dict "people" $out "text" $t "title" site.Title "root" (partial "oid.html" (site.Params.root | default "")) "lines" (site.Params.lines | default dict) "strands" (site.Params.strands | default dict)) -}}

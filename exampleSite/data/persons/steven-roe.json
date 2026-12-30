@@ -1,0 +1,45 @@
+{
+  "id": "steven-roe",
+  "name": {
+    "given": [
+      "Steven"
+    ],
+    "surname": "Roe"
+  },
+  "sex": "m",
+  "ahnentafel": 6,
+  "events": [
+    {
+      "type": "birth",
+      "date": {
+        "kind": "about",
+        "iso": "1930"
+      },
+      "evidence": [
+        {
+          "tier": "oral",
+          "source": "S5"
+        }
+      ]
+    },
+    {
+      "type": "death",
+      "date": {
+        "kind": "exact",
+        "iso": "2001"
+      },
+      "evidence": [
+        {
+          "tier": "oral",
+          "source": "S5"
+        }
+      ]
+    }
+  ],
+  "open": [
+    {
+      "question": "Place of birth and parents",
+      "nextDocument": "Death record 2001, registry office of the last residence, then the birth register it names"
+    }
+  ]
+}

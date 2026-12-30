@@ -1,0 +1,3 @@
+# Theme defaults. Every value can be overridden in the site's own hugo.toml.
+[params]
+  showLiving = false

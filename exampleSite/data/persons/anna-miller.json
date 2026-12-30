@@ -1,0 +1,46 @@
+{
+  "id": "anna-miller",
+  "name": {
+    "given": [
+      "Anna"
+    ],
+    "surname": "Miller"
+  },
+  "sex": "f",
+  "ahnentafel": 5,
+  "events": [
+    {
+      "type": "birth",
+      "date": {
+        "kind": "about",
+        "iso": "1924"
+      },
+      "evidence": [
+        {
+          "tier": "derived"
+        }
+      ]
+    },
+    {
+      "type": "death",
+      "date": {
+        "kind": "exact",
+        "iso": "2002-07-04"
+      },
+      "place": "riverton",
+      "evidence": [
+        {
+          "tier": "oral",
+          "source": "S5"
+        }
+      ]
+    }
+  ],
+  "rels": {},
+  "open": [
+    {
+      "question": "Birth date and parents",
+      "nextDocument": "Marriage record Doe x Miller, registry office Riverton, about 1947-1951"
+    }
+  ]
+}

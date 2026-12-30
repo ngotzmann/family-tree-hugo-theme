@@ -1,0 +1,64 @@
+{
+  "id": "john-doe",
+  "name": {
+    "given": [
+      "John"
+    ],
+    "surname": "Doe"
+  },
+  "sex": "m",
+  "ahnentafel": 16,
+  "events": [
+    {
+      "type": "baptism",
+      "date": {
+        "kind": "exact",
+        "iso": "1862-02-03"
+      },
+      "place": "oldtown",
+      "evidence": [
+        {
+          "tier": "primary",
+          "source": "S3",
+          "scan": "https://example.org/archive/diocese/oldtown-iii/image-41",
+          "quote": "Joannes, filius legitimus Andreae Doe coloni"
+        }
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "type": "socialRank",
+      "term": "farmer",
+      "raw": "filius coloni",
+      "evidence": [
+        {
+          "tier": "primary",
+          "source": "S3",
+          "quote": "filius legitimus Andreae Doe coloni"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "title": "Working hypothesis",
+      "markdown": "He may have taken over his father's farm; nothing in the records seen so far says so.",
+      "evidence": [
+        {
+          "tier": "unsupported"
+        }
+      ]
+    }
+  ],
+  "open": [
+    {
+      "question": "Was he the father of Frank?",
+      "nextDocument": "Baptismal register Oldtown about 1888-1892, the entry for Frank"
+    },
+    {
+      "question": "Mother of John",
+      "nextDocument": "Marriage register parish Oldtown about 1850-1861, groom Andreas Doe"
+    }
+  ]
+}

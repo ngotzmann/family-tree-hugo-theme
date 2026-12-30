@@ -1,0 +1,6 @@
+{{- /* Hidden (living) people get neutral ids in the output, because ids are often name slugs. */ -}}
+{{- $m := dict -}}{{- $i := 0 -}}
+{{- range $id, $p := hugo.Data.persons -}}
+  {{- if not (partial "visible.html" $p) }}{{ $i = add $i 1 }}{{ $m = merge $m (dict $id (printf "living-%d" $i)) }}{{ end -}}
+{{- end -}}
+{{- return $m -}}

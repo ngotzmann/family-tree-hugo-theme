@@ -1,0 +1,37 @@
+{
+  "id": "mary-roe",
+  "name": {
+    "given": [
+      "Mary"
+    ],
+    "surname": "Roe"
+  },
+  "sex": "f",
+  "ahnentafel": 3,
+  "living": true,
+  "events": [
+    {
+      "type": "birth",
+      "date": {
+        "kind": "exact",
+        "iso": "1956-01-30"
+      },
+      "evidence": [
+        {
+          "tier": "oral",
+          "source": "S5"
+        }
+      ]
+    }
+  ],
+  "rels": {
+    "parents": [
+      {
+        "id": "steven-roe"
+      },
+      {
+        "id": "unknown-roe-mother"
+      }
+    ]
+  }
+}

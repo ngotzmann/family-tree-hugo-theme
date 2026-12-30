@@ -1,0 +1,91 @@
+{
+  "id": "katherine-smith",
+  "name": {
+    "given": [
+      "Katherine"
+    ],
+    "surname": "Smith"
+  },
+  "sex": "f",
+  "ahnentafel": 9,
+  "events": [
+    {
+      "type": "birth",
+      "date": {
+        "kind": "exact",
+        "iso": "1895-05-20"
+      },
+      "place": "oldtown",
+      "evidence": [
+        {
+          "tier": "primary",
+          "source": "S2",
+          "quote": "born on the twentieth of May 1895 in Oldtown"
+        }
+      ],
+      "disputed": {
+        "reason": "Her own death notice gives 1896; the marriage act was written closer to the event but from her own statement.",
+        "evidence": [
+          {
+            "tier": "oral",
+            "source": "S5"
+          }
+        ],
+        "competing": [
+          {
+            "date": {
+              "kind": "exact",
+              "iso": "1896-05-20"
+            },
+            "place": "oldtown",
+            "label": "Same day, one year later",
+            "evidence": [
+              {
+                "tier": "oral",
+                "source": "S5"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "death",
+      "date": {
+        "kind": "exact",
+        "iso": "1970"
+      },
+      "place": "riverton",
+      "evidence": [
+        {
+          "tier": "oral",
+          "source": "S5"
+        }
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "type": "socialRank",
+      "term": "cottager",
+      "raw": "cottager's daughter",
+      "date": {
+        "kind": "exact",
+        "iso": "1919"
+      },
+      "evidence": [
+        {
+          "tier": "primary",
+          "source": "S2",
+          "quote": "daughter of the cottager Paul Smith"
+        }
+      ]
+    }
+  ],
+  "open": [
+    {
+      "question": "Parents",
+      "nextDocument": "Civil registry Oldtown, births 1895, the act for 20 May"
+    }
+  ]
+}

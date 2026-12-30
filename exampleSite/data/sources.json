@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Civil registry Oldtown, births 1921",
+      "citation": "Act 14/1921",
+      "repository": "Example State Archive, branch Oldtown",
+      "reference": "Fonds 12/34/0, unit 48",
+      "links": [
+        {
+          "url": "https://example.org/archive/fonds-12-34/unit-48",
+          "text": "Unit 48 in the archive catalogue"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Civil registry Oldtown, marriages 1919",
+      "citation": "Act 7/1919",
+      "repository": "Example State Archive, branch Oldtown",
+      "reference": "Fonds 12/34/0, unit 80",
+      "links": [
+        {
+          "url": "https://example.org/archive/fonds-12-34/unit-80",
+          "text": "Unit 80 in the archive catalogue"
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Parish Oldtown, baptisms 1855-1870",
+      "citation": "Baptismal register, volume III",
+      "repository": "Example Diocesan Archive",
+      "reference": "Oldtown III",
+      "links": [
+        {
+          "url": "https://example.org/archive/diocese/oldtown-iii",
+          "text": "Film of volume III"
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Address book of Riverton and district, 1938",
+      "citation": "Printed directory, part II: villages",
+      "reference": "p. 212",
+      "links": [
+        {
+          "url": "https://example.org/archive/library/riverton-1938",
+          "text": "Digital library copy"
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Interview with a cousin of Thomas Doe, 2024",
+      "citation": "Recording and notes, kept privately",
+      "links": []
+    },
+    {
+      "id": "S6",
+      "title": "Civil registry Riverton, deaths 1988",
+      "citation": "Act 301/1988",
+      "repository": "Registry office Riverton",
+      "links": [
+        {
+          "url": "https://example.org/archive/riverton/deaths-1988",
+          "text": "Certified copy, scan"
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Expellee card index, 1946-1950",
+      "citation": "Card Doe, Joseph",
+      "repository": "Example Federal Archive",
+      "reference": "Card index D, box 112",
+      "links": [
+        {
+          "url": "https://example.org/archive/federal/cards-b-112",
+          "text": "Card in the online finding aid"
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Casualty list, 1944",
+      "citation": "List 1789, column 3",
+      "links": [
+        {
+          "url": "https://example.org/archive/lists/1944-1789",
+          "text": "Digitised list"
+        }
+      ]
+    }
+  ]
+}

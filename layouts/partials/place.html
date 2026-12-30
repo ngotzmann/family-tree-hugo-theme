@@ -1,0 +1,10 @@
+{{- $ref := . -}}{{- $out := "" -}}
+{{- if reflect.IsMap $ref }}{{ $out = $ref.name | default "" -}}
+{{- else -}}
+  {{- $pl := index (hugo.Data.places | default dict) $ref -}}
+  {{- if $pl -}}
+    {{- $out = $pl.display | default $ref -}}
+    {{- range $pl.names }}{{ if and .from (not .to) (ne .form $pl.display) }}{{ $out = printf "%s (%s %s)" $out (i18n "today") .form }}{{ end }}{{ end -}}
+  {{- else }}{{ $out = $ref }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

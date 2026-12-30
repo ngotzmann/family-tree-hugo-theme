@@ -1,0 +1,15 @@
+{
+  "id": "unknown-roe-mother",
+  "name": {
+    "display": "Unknown mother"
+  },
+  "sex": "f",
+  "ahnentafel": 7,
+  "placeholder": true,
+  "open": [
+    {
+      "question": "Name",
+      "nextDocument": "Full birth certificate of her daughter, registry office of the place of birth"
+    }
+  ]
+}

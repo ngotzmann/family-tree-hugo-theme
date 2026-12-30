@@ -1,0 +1,38 @@
+{
+  "id": "alex-doe",
+  "name": {
+    "given": [
+      "Alex"
+    ],
+    "surname": "Doe"
+  },
+  "sex": "u",
+  "ahnentafel": 1,
+  "living": true,
+  "events": [
+    {
+      "type": "birth",
+      "date": {
+        "kind": "exact",
+        "iso": "1985-04-02"
+      },
+      "place": "riverton",
+      "evidence": [
+        {
+          "tier": "oral",
+          "source": "S5"
+        }
+      ]
+    }
+  ],
+  "rels": {
+    "parents": [
+      {
+        "id": "thomas-doe"
+      },
+      {
+        "id": "mary-roe"
+      }
+    ]
+  }
+}

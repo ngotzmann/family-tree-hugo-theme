@@ -1,0 +1,6 @@
+{{- $p := . -}}{{- $n := "" -}}
+{{- if not (partial "visible.html" $p) }}{{ $n = i18n "livingPerson" -}}
+{{- else if reflect.IsMap $p.name -}}
+  {{- with $p.name.display }}{{ $n = . }}{{ else }}{{ $n = trim (printf "%s %s" (delimit ($p.name.given | default slice) " ") ($p.name.surname | default "")) " " }}{{ end -}}
+{{- else }}{{ $n = $p.name | default $p.id }}{{ end -}}
+{{- return $n -}}

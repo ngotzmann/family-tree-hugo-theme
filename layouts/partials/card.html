@@ -1,0 +1,14 @@
+{{- /* Short text on a tree card: birth, death, first occupation. */ -}}
+{{- $p := . -}}{{- $parts := slice -}}
+{{- if and (partial "visible.html" $p) (not $p.placeholder) -}}
+  {{- $evs := $p.events | default slice -}}
+  {{- with where $evs "type" "in" (slice "birth" "baptism") }}{{ with index . 0 }}{{ $b := slice (printf "✶ %s" (partial "year.html" .date)) }}{{ with .place }}{{ $b = $b | append (partial "place.html" .) }}{{ end }}{{ $parts = $parts | append (delimit $b " ") }}{{ end }}{{ end -}}
+  {{- with where $evs "type" "death" }}{{ with index . 0 }}{{ $parts = $parts | append (printf "† %s" (partial "year.html" .date)) }}{{ end }}{{ end -}}
+  {{- with where ($p.attributes | default slice) "type" "occupation" -}}
+    {{- with index . 0 -}}
+      {{- $v := index (hugo.Data.vocab.terms | default dict) (.term | default "_") -}}
+      {{- $parts = $parts | append (cond (ne $v nil) ($v.display | default .raw) (.raw | default "")) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return delimit $parts " · " -}}

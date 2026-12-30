@@ -1,0 +1,3 @@
+{{- /* A person id or {"name": ...} -> link or plain name. */ -}}
+{{- if reflect.IsMap . }}{{ .name -}}
+{{- else }}{{ with index hugo.Data.persons . }}<a href="#p/{{ partial "oid.html" .id }}">{{ partial "name.html" . }}</a>{{ else }}{{ . }}{{ end }}{{ end -}}

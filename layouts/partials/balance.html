@@ -1,0 +1,6 @@
+{{- $n := newScratch -}}{{- $n.Set "all" 0 -}}
+{{- range $id, $p := . }}{{ if partial "visible.html" $p }}{{ range partial "allevidence.html" $p -}}
+  {{- $n.Add (printf "t:%s" .tier) 1 }}{{ $n.Add "all" 1 -}}
+{{- end }}{{ end }}{{ end -}}
+<p class="balance"><span>{{ i18n "balance" }}: {{ $n.Get "all" }}</span>
+{{- range slice "primary" "printed" "oral" "derived" "unsupported" }} <span class="bq b-{{ . }}">{{ $n.Get (printf "t:%s" .) | default 0 }} {{ i18n (printf "tier_%s" .) }}</span>{{ end }}</p>

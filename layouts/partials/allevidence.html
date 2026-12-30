@@ -1,0 +1,11 @@
+{{- /* Every evidence marker of a person, flattened. */ -}}
+{{- $all := slice -}}
+{{- with .name }}{{ if reflect.IsMap . }}{{ range .variants }}{{ range .evidence }}{{ $all = $all | append . }}{{ end }}{{ end }}{{ end }}{{ end -}}
+{{- range .events -}}
+  {{- range .evidence }}{{ $all = $all | append . }}{{ end -}}
+  {{- with .disputed }}{{ range .evidence }}{{ $all = $all | append . }}{{ end }}{{ range .competing }}{{ range .evidence }}{{ $all = $all | append . }}{{ end }}{{ end }}{{ end -}}
+{{- end -}}
+{{- range .attributes }}{{ range .evidence }}{{ $all = $all | append . }}{{ end }}{{ end -}}
+{{- with .rels }}{{ range .parents }}{{ range .evidence }}{{ $all = $all | append . }}{{ end }}{{ end }}{{ range .spouses }}{{ range .evidence }}{{ $all = $all | append . }}{{ end }}{{ end }}{{ end -}}
+{{- range .summary }}{{ range .evidence }}{{ $all = $all | append . }}{{ end }}{{ end -}}
+{{- return $all -}}

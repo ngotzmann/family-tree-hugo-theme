@@ -1,0 +1,7 @@
+name = "Family Tree"
+license = "MIT"
+licenselink = "LICENSE"
+description = "Family tree with sources: whiteboard and hourglass views, surname lines, PNG export, profiles generated from typed facts with evidence, living people hidden by default"
+min_version = "0.156.0"
+tags = ["genealogy", "family-tree", "single-page"]
+features = ["whiteboard view", "hourglass view", "surname lines", "PNG export", "evidence markers", "living people hidden", "en/de labels"]

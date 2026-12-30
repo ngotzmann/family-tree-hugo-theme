@@ -1,0 +1,7 @@
+{{- $s := . | default "" -}}{{- $out := $s -}}
+{{- if eq (len $s) 7 -}}
+  {{- $out = printf "%s %s" (i18n (printf "month_%s" (strings.TrimLeft "0" (substr $s 5 2)))) (substr $s 0 4) -}}
+{{- else if eq (len $s) 10 -}}
+  {{- $out = (time.AsTime $s) | time.Format ":date_long" -}}
+{{- end -}}
+{{- return $out -}}

@@ -1,0 +1,6 @@
+{{- $cls := printf "bq b-%s" .tier -}}
+{{- $label := i18n (printf "tier_%s" .tier) -}}
+{{- $title := $label -}}{{ with .page }}{{ $title = printf "%s · %s" $title . }}{{ end -}}
+{{- if .scan }} <a class="{{ $cls }}" href="{{ .scan }}" target="_blank" rel="noopener" title="{{ $title }}">{{ .source }} · Scan</a>
+{{- else if .source }} <a class="{{ $cls }}" href="#p/sources" title="{{ $title }}">{{ .source }}</a>
+{{- else }} <span class="{{ $cls }}" title="{{ $title }}">{{ $label }}</span>{{ end -}}

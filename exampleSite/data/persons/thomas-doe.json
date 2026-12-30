@@ -1,0 +1,71 @@
+{
+  "id": "thomas-doe",
+  "name": {
+    "given": [
+      "Thomas"
+    ],
+    "surname": "Doe"
+  },
+  "sex": "m",
+  "ahnentafel": 2,
+  "events": [
+    {
+      "type": "birth",
+      "date": {
+        "kind": "exact",
+        "iso": "1952-09-14"
+      },
+      "place": "riverton",
+      "evidence": [
+        {
+          "tier": "oral",
+          "source": "S5"
+        }
+      ]
+    },
+    {
+      "type": "marriage",
+      "partner": "mary-roe",
+      "date": {
+        "kind": "exact",
+        "iso": "1980-06-21"
+      },
+      "place": "riverton",
+      "evidence": [
+        {
+          "tier": "oral",
+          "source": "S5"
+        }
+      ]
+    },
+    {
+      "type": "death",
+      "date": {
+        "kind": "exact",
+        "iso": "2019-02-11"
+      },
+      "place": "riverton",
+      "evidence": [
+        {
+          "tier": "oral",
+          "source": "S5"
+        }
+      ]
+    }
+  ],
+  "rels": {
+    "parents": [
+      {
+        "id": "joseph-doe"
+      },
+      {
+        "id": "anna-miller"
+      }
+    ],
+    "spouses": [
+      {
+        "id": "mary-roe"
+      }
+    ]
+  }
+}

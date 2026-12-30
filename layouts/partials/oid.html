@@ -1,0 +1,2 @@
+{{- $m := partialCached "hiddenmap.html" "hiddenmap" -}}
+{{- return (index $m . | default .) -}}

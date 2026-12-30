@@ -1,0 +1,69 @@
+{{- $people := hugo.Data.persons | default dict -}}
+{{- $sources := dict -}}
+{{- range (hugo.Data.sources.sources | default slice) }}{{ $sources = merge $sources (dict .id .) }}{{ end -}}
+{{- partial "check.html" (dict "people" $people "sources" $sources) -}}
+{{- $css := resources.Get "css/main.css" | minify -}}
+{{- $js := resources.Get "js/main.js" | js.Build (dict "minify" true "format" "iife" "target" "es2020") -}}
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="generator" content="family-tree-hugo-theme">
+<title>{{ site.Title }}</title>
+<style>{{ $css.Content | safeCSS }}
+{{ range $key, $l := site.Params.lines }}{{ printf "[data-line=%q]{--c:%s}@media(prefers-color-scheme:dark){[data-line=%q]{--c:%s}}" $key $l.color $key ($l.dark | default $l.color) | safeCSS }}{{ end }}</style>
+</head>
+<body>
+<main id="tree">
+  <header>
+    <h1>{{ site.Title }}</h1>
+    {{ partial "intro.html" . }}
+    <div class="bar js-only">
+      <label>{{ i18n "lines" }} <select id="strand"></select></label>
+      <label>{{ i18n "view" }} <select id="mode"><option value="board">{{ i18n "viewBoard" }}</option><option value="focus">{{ i18n "viewFocus" }}</option></select></label>
+      <label class="check"><input type="checkbox" id="siblings" checked> {{ i18n "showSiblings" }}</label>
+      <button type="button" id="export-view">{{ i18n "exportView" }}</button>
+      <button type="button" id="export-all">{{ i18n "exportAll" }}</button>
+    </div>
+  </header>
+  <noscript><p>{{ i18n "needsJs" }}</p></noscript>
+  <div id="frame">
+    <div id="stage"></div>
+    <div id="board-tools" class="js-only" hidden>
+      <button type="button" id="zoom-in" aria-label="{{ i18n "zoomIn" }}">+</button>
+      <button type="button" id="zoom-out" aria-label="{{ i18n "zoomOut" }}">−</button>
+      <button type="button" id="zoom-fit">{{ i18n "zoomFit" }}</button>
+    </div>
+  </div>
+  <p id="status" role="status"></p>
+  <p class="js-only"><a id="open" class="button" href="#"></a></p>
+  <p class="hint js-only" id="hint"></p>
+  {{ partial "balance.html" $people }}
+  <details><summary>{{ i18n "allPeople" }} ({{ len $people }})</summary><ul class="people">
+    {{- range $id, $p := $people }}<li{{ with $p.line }} data-line="{{ . }}"{{ end }}><a href="#p/{{ partial "oid.html" $id }}">{{ partial "name.html" $p }}</a></li>{{ end }}
+  </ul></details>
+  <p><a href="#p/sources">{{ i18n "sources" }}</a></p>
+</main>
+{{ range $id, $p := $people }}{{ partial "profile.html" $p }}
+{{ end }}
+<article class="profile" id="p/sources">
+  <p class="back"><a href="#">← {{ i18n "backToTree" }}</a></p>
+  <header><h2>{{ i18n "sources" }}</h2></header>
+  <dl class="facts">
+    {{- range (hugo.Data.sources.sources | default slice) }}{{ $sid := .id }}
+    <div><dt>{{ .id }}</dt><dd>{{ .title }}{{ with .citation }}, {{ . }}{{ end }}
+      {{- with .repository }}<br>{{ i18n "repository" }}: {{ . }}{{ end }}{{ with .reference }}<br>{{ i18n "reference" }}: {{ . }}{{ end }}
+      {{- range .links }}<br><a href="{{ .url }}" target="_blank" rel="noopener">{{ .text | default .url }}</a>{{ end }}
+      {{- $by := slice -}}
+      {{- range $pid, $p := $people }}{{ if partial "visible.html" $p }}{{ $hit := false }}{{ range partial "allevidence.html" $p }}{{ if eq .source $sid }}{{ $hit = true }}{{ end }}{{ end }}{{ if $hit }}{{ $by = $by | append $pid }}{{ end }}{{ end }}{{ end -}}
+      {{- with $by }}<br><span class="cited">{{ i18n "citedBy" }}: {{ range $i, $x := . }}{{ if $i }}, {{ end }}{{ partial "personref.html" $x }}{{ end }}</span>{{ end }}
+    </dd></div>
+    {{- end }}
+  </dl>
+</article>
+<script type="application/json" id="model">{{ partial "model.html" $people | jsonify | safeJS }}</script>
+<script>{{ $js.Content | safeJS }}</script>
+</body>
+</html>

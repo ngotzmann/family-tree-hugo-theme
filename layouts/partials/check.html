@@ -1,0 +1,18 @@
+{{- /* Stops the build when the data would produce a broken page. */ -}}
+{{- $people := .people -}}{{- $sources := .sources -}}
+{{- $tiers := dict "primary" true "printed" true "oral" true "derived" false "unsupported" false -}}
+{{- with site.Params.root }}{{ if not (index $people .) }}{{ errorf "params.root %q has no file in data/persons" . }}{{ end }}{{ else }}{{ errorf "set params.root in hugo.toml" }}{{ end -}}
+{{- range $id, $p := $people -}}
+  {{- if ne $p.id $id }}{{ errorf "data/persons/%s.json carries the id %q" $id $p.id }}{{ end -}}
+  {{- if eq $id "sources" }}{{ errorf "the person id \"sources\" is reserved" }}{{ end -}}
+  {{- with $p.rels -}}
+    {{- range .parents }}{{ if not (index $people .id) }}{{ errorf "%s: parent %q does not exist" $id .id }}{{ end }}{{ end -}}
+    {{- range .spouses }}{{ if not (index $people .id) }}{{ errorf "%s: spouse %q does not exist" $id .id }}{{ end }}{{ end -}}
+  {{- end -}}
+  {{- range partial "allevidence.html" $p -}}
+    {{- $need := index $tiers .tier -}}
+    {{- if eq $need nil }}{{ errorf "%s: unknown evidence tier %q" $id .tier }}
+    {{- else if and $need (not .source) }}{{ errorf "%s: tier %q without a source" $id .tier }}{{ end -}}
+    {{- with .source }}{{ if not (index $sources .) }}{{ errorf "%s: source %q does not exist" $id . }}{{ end }}{{ end -}}
+  {{- end -}}
+{{- end -}}

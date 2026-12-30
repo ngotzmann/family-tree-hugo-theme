@@ -1,0 +1,15 @@
+{{- $out := "" -}}
+{{- with . -}}
+  {{- $k := .kind -}}
+  {{- if eq $k "exact" }}{{ $out = partial "fmtiso.html" .iso -}}
+  {{- else if eq $k "about" }}{{ $out = printf "%s %s" (i18n "about") (partial "fmtiso.html" .iso) -}}
+  {{- else if eq $k "before" }}{{ $out = printf "%s %s" (i18n "before") (partial "fmtiso.html" .iso) -}}
+  {{- else if eq $k "after" }}{{ $out = printf "%s %s" (i18n "after") (partial "fmtiso.html" .iso) -}}
+  {{- else if eq $k "range" -}}
+    {{- if and .from .to }}{{ $out = printf "%s – %s" (partial "fmtiso.html" .from) (partial "fmtiso.html" .to) -}}
+    {{- else if .from }}{{ $out = printf "%s %s" (i18n "since") (partial "fmtiso.html" .from) -}}
+    {{- else }}{{ $out = printf "%s %s" (i18n "until") (partial "fmtiso.html" .to) }}{{ end -}}
+  {{- else if eq $k "unknown" }}{{ $out = i18n "unknown" }}{{ end -}}
+  {{- with .display }}{{ $out = . }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

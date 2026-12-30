@@ -1,0 +1,2 @@
+{{- /* Living people are hidden unless the site sets showLiving. */ -}}
+{{- return (or (not .living) site.Params.showLiving) -}}

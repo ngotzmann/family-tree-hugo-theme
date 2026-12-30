@@ -1,0 +1,94 @@
+{
+  "id": "frank-doe",
+  "name": {
+    "given": [
+      "Frank"
+    ],
+    "surname": "Doe"
+  },
+  "sex": "m",
+  "ahnentafel": 8,
+  "events": [
+    {
+      "type": "birth",
+      "date": {
+        "kind": "about",
+        "iso": "1890"
+      },
+      "place": "oldtown",
+      "evidence": [
+        {
+          "tier": "derived"
+        }
+      ]
+    },
+    {
+      "type": "marriage",
+      "partner": "katherine-smith",
+      "date": {
+        "kind": "exact",
+        "iso": "1919-05-12"
+      },
+      "place": "oldtown",
+      "evidence": [
+        {
+          "tier": "primary",
+          "source": "S2",
+          "quote": "the mason Frank Doe and the unmarried Katherine Smith"
+        }
+      ]
+    },
+    {
+      "type": "death",
+      "date": {
+        "kind": "exact",
+        "iso": "1944-08"
+      },
+      "evidence": [
+        {
+          "tier": "printed",
+          "source": "S8"
+        }
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "type": "occupation",
+      "term": "mason",
+      "raw": "mason",
+      "date": {
+        "kind": "exact",
+        "iso": "1919"
+      },
+      "evidence": [
+        {
+          "tier": "primary",
+          "source": "S2",
+          "quote": "the mason Frank Doe"
+        }
+      ]
+    }
+  ],
+  "rels": {
+    "parents": [
+      {
+        "id": "john-doe",
+        "certainty": "disputed",
+        "basis": "A family tradition makes John Doe the father; the marriage act of 1919 names the groom's father as 'John [Dee?]', reading uncertain.",
+        "proofNeeded": "Baptism of Frank, parish Oldtown, about 1888-1892."
+      }
+    ],
+    "spouses": [
+      {
+        "id": "katherine-smith"
+      }
+    ]
+  },
+  "open": [
+    {
+      "question": "Mother of Frank",
+      "nextDocument": "Baptismal register Oldtown about 1888-1892, the entry for Frank"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{{- $p := . -}}{{- $parts := slice -}}
+{{- if partial "visible.html" $p -}}
+  {{- $evs := $p.events | default slice -}}
+  {{- with where $evs "type" "in" (slice "birth" "baptism") }}{{ with index . 0 }}{{ $parts = $parts | append (printf "✶ %s" (partial "date.html" .date)) }}{{ end }}{{ end -}}
+  {{- with where $evs "type" "death" }}{{ with index . 0 }}{{ $parts = $parts | append (printf "† %s" (partial "date.html" .date)) }}{{ end }}{{ end -}}
+{{- end -}}
+{{- return delimit $parts " · " -}}

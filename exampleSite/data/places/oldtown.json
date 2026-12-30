@@ -1,0 +1,57 @@
+{
+  "id": "oldtown",
+  "display": "Oldtown",
+  "names": [
+    {
+      "form": "Oldtown",
+      "lang": "en",
+      "to": "1945"
+    },
+    {
+      "form": "Newfield",
+      "lang": "en",
+      "from": "1945"
+    }
+  ],
+  "sovereignty": [
+    {
+      "from": "1871-01-18",
+      "to": "1945-05-08",
+      "state": "Kingdom of Example",
+      "region": "Example district"
+    },
+    {
+      "from": "1945-05-08",
+      "state": "Republic of Example",
+      "region": "Example province"
+    }
+  ],
+  "jurisdictions": [
+    {
+      "kind": "parish",
+      "name": "Parish Oldtown",
+      "archive": "Example Diocesan Archive",
+      "evidence": [
+        {
+          "tier": "primary",
+          "source": "S3",
+          "quote": "Liber baptizatorum Parochiae Oldtownensis"
+        }
+      ]
+    },
+    {
+      "kind": "civilRegistry",
+      "name": "Civil registry Oldtown",
+      "from": "1874-10-01",
+      "to": "1945",
+      "archive": "Example State Archive, branch Oldtown",
+      "fonds": "12/34/0",
+      "evidence": [
+        {
+          "tier": "printed",
+          "source": "S1"
+        }
+      ]
+    }
+  ]
+}

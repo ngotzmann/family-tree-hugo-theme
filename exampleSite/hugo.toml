@@ -1,0 +1,24 @@
+# Example site with an invented family. Build from the theme folder: hugo -s exampleSite
+title = "Doe family (invented example)"
+defaultContentLanguage = "en"
+theme = "family-tree-hugo-theme"
+themesDir = "../.."
+disableKinds = ["page", "section", "taxonomy", "term", "RSS", "sitemap", "robotsTXT", "404"]
+
+[params]
+  root = "alex-doe"
+  showLiving = false
+  intro = "An **invented** family to show the theme. Every fact carries its evidence; tap a marker to reach the source."
+
+  [params.lines.me]
+    label = "Me"
+    color = "#1f1d1a"
+    dark = "#ece8e1"
+  [params.lines.pat]
+    label = "Father's side"
+    color = "#2f6f8f"
+    dark = "#6fb3d6"
+  [params.lines.mat]
+    label = "Mother's side"
+    color = "#9a4f2c"
+    dark = "#e39a74"

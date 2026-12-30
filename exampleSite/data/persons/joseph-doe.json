@@ -1,0 +1,156 @@
+{
+  "id": "joseph-doe",
+  "name": {
+    "given": [
+      "Joseph"
+    ],
+    "surname": "Doe",
+    "variants": [
+      {
+        "form": "Joseph Dow",
+        "lang": "en",
+        "context": "Registration under the new state, 1945",
+        "evidence": [
+          {
+            "tier": "printed",
+            "source": "S7"
+          }
+        ]
+      }
+    ]
+  },
+  "sex": "m",
+  "ahnentafel": 4,
+  "events": [
+    {
+      "type": "birth",
+      "date": {
+        "kind": "exact",
+        "iso": "1921-03-08"
+      },
+      "place": "oldtown",
+      "evidence": [
+        {
+          "tier": "primary",
+          "source": "S1",
+          "scan": "https://example.org/archive/fonds-12-34/unit-48/scan-009",
+          "page": "scan 9, right page, act 14",
+          "quote": "on the eighth of March of the year one thousand nine hundred and twenty-one, in the morning at four o'clock"
+        }
+      ],
+      "detail": {
+        "actNumber": "14/1921",
+        "registry": "Civil registry Oldtown"
+      }
+    },
+    {
+      "type": "residence",
+      "date": {
+        "kind": "exact",
+        "iso": "1938"
+      },
+      "place": "oldtown",
+      "evidence": [
+        {
+          "tier": "printed",
+          "source": "S4"
+        }
+      ]
+    },
+    {
+      "type": "expulsion",
+      "date": {
+        "kind": "range",
+        "from": "1946-03",
+        "to": "1946-06"
+      },
+      "fromPlace": "oldtown",
+      "place": "riverton",
+      "evidence": [
+        {
+          "tier": "printed",
+          "source": "S7"
+        }
+      ]
+    },
+    {
+      "type": "death",
+      "date": {
+        "kind": "exact",
+        "iso": "1988-11-23"
+      },
+      "place": "riverton",
+      "evidence": [
+        {
+          "tier": "primary",
+          "source": "S6",
+          "quote": "Joseph Doe, mason, born 8 March 1921 in Oldtown"
+        }
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "type": "occupation",
+      "term": "mason",
+      "raw": "mason",
+      "date": {
+        "kind": "range",
+        "from": "1938",
+        "to": "1988"
+      },
+      "evidence": [
+        {
+          "tier": "printed",
+          "source": "S4"
+        },
+        {
+          "tier": "primary",
+          "source": "S6",
+          "quote": "Joseph Doe, mason"
+        }
+      ]
+    },
+    {
+      "type": "religion",
+      "term": "roman-catholic",
+      "raw": "r.k.",
+      "evidence": [
+        {
+          "tier": "primary",
+          "source": "S1",
+          "quote": "of Roman Catholic religion"
+        }
+      ]
+    }
+  ],
+  "rels": {
+    "parents": [
+      {
+        "id": "frank-doe",
+        "certainty": "probable",
+        "basis": "The birth act names the father as Frank Doe, mason, 30 years old, of Oldtown; only one Frank Doe of that age appears in the 1919 marriages.",
+        "proofNeeded": "Marriage act 7/1919 must name the groom's occupation and age; birth register Oldtown 1890 for his identity."
+      },
+      {
+        "id": "katherine-smith"
+      }
+    ],
+    "spouses": [
+      {
+        "id": "anna-miller"
+      }
+    ]
+  },
+  "summary": [
+    {
+      "title": "Why he left Oldtown",
+      "markdown": "Oldtown passed to the Republic of Example in 1945. In 1946 its former population was expelled, and the family card lists Riverton as the place of reception. It was not a decision but an expulsion.",
+      "evidence": [
+        {
+          "tier": "derived"
+        }
+      ]
+    }
+  ]
+}

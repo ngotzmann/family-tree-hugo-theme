@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "terms": {
+    "mason": {
+      "display": "Mason",
+      "kind": "occupation",
+      "short": "Builds with brick and stone.",
+      "latin": [
+        "murarius"
+      ],
+      "variants": [
+        "Maurer",
+        "bricklayer"
+      ]
+    },
+    "farmer": {
+      "display": "Farmer",
+      "kind": "socialRank",
+      "short": "Holds a farm with enough land and draught animals to live from it.",
+      "latin": [
+        "colonus",
+        "rusticus",
+        "agricola"
+      ],
+      "variants": [
+        "Bauer",
+        "peasant"
+      ]
+    },
+    "cottager": {
+      "display": "Cottager",
+      "kind": "socialRank",
+      "short": "House and a small garden; lives mainly from wages and a trade.",
+      "latin": [
+        "inquilinus"
+      ],
+      "variants": [
+        "Häusler",
+        "cottar"
+      ]
+    },
+    "roman-catholic": {
+      "display": "Roman Catholic",
+      "kind": "religion",
+      "short": "",
+      "latin": [
+        "catholicus"
+      ],
+      "variants": [
+        "römisch-katholisch",
+        "r.k."
+      ]
+    }
+  }
+}

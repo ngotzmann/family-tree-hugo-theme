@@ -1,0 +1,30 @@
+{
+  "id": "riverton",
+  "display": "Riverton",
+  "names": [
+    {
+      "form": "Riverton",
+      "lang": "en"
+    }
+  ],
+  "sovereignty": [
+    {
+      "from": "1949-05-23",
+      "state": "Federation of Example",
+      "region": "Example state"
+    }
+  ],
+  "jurisdictions": [
+    {
+      "kind": "civilRegistry",
+      "name": "Registry office Riverton",
+      "from": "1874-10-01",
+      "evidence": [
+        {
+          "tier": "printed",
+          "source": "S6"
+        }
+      ]
+    }
+  ]
+}

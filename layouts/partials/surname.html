@@ -1,0 +1,3 @@
+{{- $s := "" -}}
+{{- if and (partial "visible.html" .) (reflect.IsMap .name) }}{{ $s = .name.surname | default "" }}{{ end -}}
+{{- return $s -}}
